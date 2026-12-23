@@ -59,11 +59,12 @@ body {
   background: var(--paper);
   color: var(--navy-deep);
   font: 400 var(--step-0)/1.6 var(--font);
+  overflow-wrap: break-word;
 }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
-h1, h2, h3 { line-height: 1.12; letter-spacing: -0.025em; font-weight: 650; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-2); }
 p { text-wrap: pretty; }
@@ -72,7 +73,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 .wrap { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
 .section { padding-block: var(--section); }
-.lead { max-width: 60ch; margin-top: 20px; font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); }
+.lead { max-width: 60ch; margin-top: 24px; font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 5; padding: 12px 16px; background: var(--navy); color: var(--paper); }
 .skip:focus { top: 16px; }
 
@@ -81,7 +82,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   min-height: 52px; padding: 12px 26px;
   border: 2px solid var(--navy);
   background: var(--navy); color: var(--paper);
-  font-weight: 600; text-decoration: none; white-space: nowrap;
+  font-weight: 600; text-decoration: none; text-align: center;
   transition: background-color 200ms var(--ease), transform 200ms var(--ease);
 }
 .btn:hover { background: var(--navy-deep); }
@@ -91,10 +92,10 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 /* Header */
 .head { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
-.logo { display: block; flex: none; }
-.logo img { width: auto; height: 42px; }
+.logo { display: flex; align-items: center; min-width: 0; min-height: 44px; }
+.logo img { width: 213px; }
 .nav { display: flex; gap: 32px; }
-.nav a, .menu a { display: flex; align-items: center; min-height: 44px; font-weight: 550; font-size: var(--step--1); text-decoration: none; }
+.nav a, .menu a { display: flex; align-items: center; min-height: 44px; font-weight: 600; font-size: var(--step--1); text-decoration: none; }
 .nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .menu { position: relative; }
 .menu summary { display: flex; align-items: center; min-height: 44px; padding-inline: 14px; border: 2px solid var(--navy); font-weight: 600; font-size: var(--step--1); cursor: pointer; list-style: none; }
@@ -104,11 +105,11 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 /* Hero: portraits fall into line like the bars in the logo */
 .hero { background: var(--sky); padding-top: clamp(36px, 5vw, 64px); overflow: clip; }
-.hero h1 { font-size: var(--step-4); line-height: 1.02; letter-spacing: -0.04em; max-width: 13ch; color: var(--navy); }
+.hero h1 { font-size: min(var(--step-4), 18vw); line-height: 1.02; letter-spacing: -0.04em; max-width: 13ch; color: var(--navy); }
 .hero .lead { color: var(--navy-deep); max-width: 44ch; }
 .hero .actions { display: none; }
-.slats { display: flex; gap: 8px; margin-top: 76px; padding-bottom: 40px; }
-.slats li { flex: 1 1 0; min-width: 0; transform: translateY(var(--o, 0)); animation: align 1100ms var(--ease) both; }
+.slats { display: flex; gap: 8px; margin-top: 80px; padding-bottom: 40px; }
+.slats li { flex: 1 1 0; min-width: 0; transform: translateY(var(--o, 0)); }
 .slats img { width: 100%; aspect-ratio: 5 / 13; object-fit: cover; }
 .slats li::after { content: ""; display: block; height: 8px; background: var(--navy); }
 .slats li:nth-child(even)::after { background: var(--teal); }
@@ -122,62 +123,63 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 /* Services */
 .areas { margin-top: clamp(40px, 5vw, 72px); display: grid; gap: clamp(48px, 6vw, 80px); }
-.area { display: grid; gap: 24px; }
+.area { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .area > div p { margin-top: 12px; max-width: 34ch; color: var(--ink-2); }
 .area details { border-top: 1px solid var(--line); }
 .area details:last-child { border-bottom: 1px solid var(--line); }
-.area summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; padding-block: 16px; font-weight: 600; font-size: var(--step-1); line-height: 1.3; cursor: pointer; list-style: none; }
+.area summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; padding-block: 16px; font-weight: 600; font-size: var(--step-1); line-height: 1.3; overflow-wrap: anywhere; cursor: pointer; list-style: none; }
 .area summary::-webkit-details-marker { display: none; }
 .area summary:hover { color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 .area summary svg { flex: none; width: 22px; height: 22px; transition: transform 250ms var(--ease); }
 .area details[open] summary svg { transform: rotate(45deg); }
-.area details p { max-width: 62ch; padding-bottom: 26px; }
+.area details p { max-width: 62ch; padding-bottom: 24px; }
 .also { margin-top: 40px; max-width: 62ch; color: var(--ink-2); }
 
 /* Founder */
 .founder { background: var(--sky); }
 .founder .wrap { display: grid; gap: 40px; }
 .founder figure img { width: 100%; }
-.founder .role { margin-top: 10px; font-size: var(--step-1); font-weight: 550; color: var(--navy); }
+.founder .role { margin-top: 8px; font-size: var(--step-1); font-weight: 600; color: var(--navy); }
 .founder .bio { margin-top: 24px; max-width: 60ch; }
-.founder dl { margin-top: 32px; display: grid; gap: 22px; }
-.founder dt { font-weight: 650; color: var(--navy); }
+.founder dl { margin-top: 32px; display: grid; gap: 24px; }
+.founder dt { font-weight: 700; color: var(--navy); }
 .founder dd { margin-top: 4px; max-width: 60ch; }
 
 /* Team */
-.group { margin-top: clamp(48px, 6vw, 80px); display: grid; gap: 28px; }
-.group .about p { margin-top: 14px; max-width: 58ch; color: var(--ink-2); }
-.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+.group { margin-top: clamp(48px, 6vw, 80px); display: grid; gap: 32px; }
+.group .about p { margin-top: 16px; max-width: 58ch; color: var(--ink-2); }
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
 .people img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .people strong { display: block; margin-top: 12px; font-weight: 600; line-height: 1.35; }
 .people span { color: var(--ink-2); font-size: var(--step--1); }
 
 /* Incentives */
 .bonus { padding-bottom: var(--section); }
-.bonus .wrap { display: grid; gap: 36px; }
+.bonus .wrap { display: grid; gap: 40px; }
 .bonus figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.bonus ul { margin-top: 28px; display: grid; gap: 14px; }
-.bonus li { display: flex; gap: 14px; font-weight: 550; }
+.bonus ul { margin-top: 32px; display: grid; gap: 16px; }
+.bonus li { display: flex; gap: 16px; font-weight: 600; }
 .bonus li svg { flex: none; width: 24px; height: 24px; margin-top: 2px; color: var(--navy); }
-.bonus .note { margin-top: 28px; font-size: var(--step--1); color: var(--ink-2); }
+.bonus .note { margin-top: 32px; font-size: var(--step--1); color: var(--ink-2); }
 
 /* Contact */
 .contact { background: var(--sky); }
-.contact .grid { display: grid; }
+.contact .grid { display: grid; grid-template-columns: minmax(0, 1fr); }
 .contact .info { padding: var(--section) var(--gutter); }
-.contact dl { margin-top: 36px; display: grid; gap: 24px; }
-.contact dt { font-weight: 650; color: var(--navy); }
-.contact dd a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--step-1); font-weight: 550; overflow-wrap: anywhere; }
+.contact dl { margin-top: 40px; display: grid; gap: 24px; }
+.contact dt { font-weight: 700; color: var(--navy); }
+.contact dd a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--step-1); font-weight: 600; overflow-wrap: anywhere; }
 .contact dd.plain { font-size: var(--step-1); }
-.contact .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+.contact .actions { display: none; }
+.bonus .btn { margin-top: 32px; }
 .contact .photo img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
 
 footer { padding-block: 40px; font-size: var(--step--1); color: var(--ink-2); }
 footer .wrap { display: grid; gap: 16px; }
-footer ul { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+footer ul { display: flex; flex-wrap: wrap; gap: 4px 32px; }
 footer li a { display: inline-flex; align-items: center; min-height: 44px; }
 
-.bar { position: fixed; inset: auto 0 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+.bar { position: fixed; inset: auto 0 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
 .bar .btn { padding-inline: 10px; }
 
 @media (max-width: 899px) { .nav { display: none; } }
@@ -185,6 +187,7 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 700px) {
   :root { --gutter: 32px; }
   .people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .slats li { animation: align 400ms var(--ease) both; }
   .slats li:nth-child(n + 7) { display: block; }
   .slats li:nth-child(n + 11) { display: none; }
   .slats li:nth-child(1) { --o: -56px; }
@@ -194,14 +197,15 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
   .slats li:nth-child(5) { --o: -24px; }
   .slats li:nth-child(6) { --o: 16px; }
   .slats li:nth-child(7) { --o: -8px; }
-  .slats { margin-top: 108px; padding-bottom: 72px; }
+  .slats { margin-top: 112px; padding-bottom: 72px; }
   .group.wide .people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 900px) {
   body { padding-bottom: 0; }
+  .btn { white-space: nowrap; }
   .bar, .menu { display: none; }
-  .hero .actions { display: flex; gap: 12px; margin-top: 28px; }
+  .hero .actions, .contact .actions { display: flex; gap: 16px; margin-top: 32px; }
   .area { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); }
   .founder .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
   .bonus .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
@@ -213,10 +217,10 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (min-width: 1100px) {
   .slats li:nth-child(n + 11) { display: block; }
-  .slats { margin-top: 100px; }
-  .group { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 24px; }
+  .slats { margin-top: 96px; }
+  .group { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 24px; }
   .group .about { grid-column: span 2; }
-  .group .people { grid-column: span 4; gap: 28px 24px; }
+  .group .people { grid-column: span 4; gap: 32px 24px; }
   .group.wide .about { grid-column: 1 / -1; }
   .group.wide .people { grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
@@ -231,7 +235,7 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 
 <header class="wrap head">
-  <a class="logo" href="#contenuto"><img src="img/logo.webp" width="195" height="42" alt="Golino Consulting, consulenza aziendale"></a>
+  <a class="logo" href="#contenuto"><img src="img/logo.webp" width="873" height="172" alt="Golino Consulting, consulenza aziendale"></a>
   <nav class="nav" aria-label="Principale">
     <a href="#servizi">Servizi</a>
     <a href="#clemente-golino">Clemente Golino</a>
@@ -352,11 +356,11 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
 
   <section class="section founder" id="clemente-golino">
     <div class="wrap">
-      <figure><img src="img/clemente-golino-studio.webp" width="848" height="938" loading="lazy" alt="Il Dott. Clemente Golino seduto al tavolo riunioni dello studio, con il logo Golino Consulting sullo schermo alle sue spalle"></figure>
+      <figure><img src="img/clemente-golino-studio.webp" width="560" height="448" loading="lazy" alt="Il Dott. Clemente Golino seduto al tavolo riunioni dello studio"></figure>
       <div>
         <h2>Dott. Clemente Golino</h2>
         <p class="role">Co-founder, titolare e responsabile dello studio</p>
-        <p class="bio">Dottore commercialista e revisore legale, affianca società ed enti, pubblici e privati, di settori e dimensioni diverse. È sindaco di numerose società e ha fatto parte di più commissioni di studio dell'Ordine dei Dottori Commercialisti di Caserta.</p>
+        <p class="bio">Affianca società ed enti, pubblici e privati, di settori e dimensioni diverse. È sindaco di numerose società e ha fatto parte di più commissioni di studio dell'Ordine dei Dottori Commercialisti di Caserta.</p>
         <dl>
           <div>
             <dt>Formazione</dt>
@@ -367,8 +371,8 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
             <dd>Dottore commercialista, revisore legale, autorizzato all'attività di consulenza del lavoro.</dd>
           </div>
           <div>
-            <dt>Incarichi per i tribunali</dt>
-            <dd>Consulente tecnico del Tribunale civile e perito del Tribunale penale di Santa Maria Capua Vetere, delegato alle vendite, curatore fallimentare, amministratore giudiziario.</dd>
+            <dt>Incarichi giudiziari</dt>
+            <dd>Consulente tecnico del Tribunale civile e perito del Tribunale penale di Santa Maria Capua Vetere, iscritto all'albo dei delegati alle vendite, curatore fallimentare, amministratore giudiziario.</dd>
           </div>
         </dl>
       </div>
@@ -378,7 +382,7 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
   <section class="section" id="team">
     <div class="wrap">
       <h2>Le persone che seguono la tua pratica</h2>
-      <p class="lead">Tre aree che lavorano nello stesso studio, così hai sempre un professionista di riferimento.</p>
+      <p class="lead">Tre aree nello stesso studio, con un professionista di riferimento per ogni cliente.</p>
 
       <div class="group">
         <div class="about">
@@ -401,7 +405,7 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
         <ul class="people">
           <li><img src="img/team/generoso-paolella.webp" width="400" height="500" loading="lazy" alt="Ritratto di Generoso Paolella"><strong>Dott. Generoso Paolella</strong></li>
           <li><img src="img/team/luigi-ignarra.webp" width="400" height="500" loading="lazy" alt="Ritratto di Luigi Ignarra"><strong>Dott. Luigi Ignarra</strong></li>
-          <li><img src="img/team/silvia-de-pasquale.webp" width="400" height="500" loading="lazy" alt="Ritratto di Silvia De Pasquale"><strong>Dott.ssa Silvia De Pasquale</strong></li>
+          <li><img src="img/team/silvia-de-pasquale.webp" width="400" height="500" loading="lazy" alt="Ritratto di Silvia De Pasquale"><strong>Dott.ssa Silvia De&nbsp;Pasquale</strong></li>
           <li><img src="img/team/giada-goglia.webp" width="400" height="500" loading="lazy" alt="Ritratto di Giada Goglia"><strong>Dott.ssa Giada Goglia</strong></li>
           <li><img src="img/team/giuliano-musone.webp" width="400" height="500" loading="lazy" alt="Ritratto di Giuliano Musone"><strong>Dott. Giuliano Musone</strong></li>
           <li><img src="img/team/immacolata-granata.webp" width="400" height="500" loading="lazy" alt="Ritratto di Immacolata Granata"><strong>Dott.ssa Immacolata Granata</strong></li>
@@ -435,6 +439,7 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Supporto su documenti e adempimenti</li>
         </ul>
         <p class="note">Incentivi da valutare in base ai requisiti di legge.</p>
+        <a class="btn" href="#contatti">Richiedi una consulenza</a>
       </div>
     </div>
   </section>
@@ -445,8 +450,8 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
         <h2>La prima consulenza è gratuita</h2>
         <p class="lead">Chiama o scrivi allo studio e racconta di cosa hai bisogno.</p>
         <div class="actions">
-          <a class="btn" href="mailto:info@golinoconsulting.com?subject=Richiesta%20di%20consulenza&amp;body=Buongiorno%2C%0A%0Avorrei%20una%20consulenza%20su%3A%0A%0ANome%20e%20telefono%3A%0A">Scrivi un'email</a>
-          <a class="btn ghost" href="tel:+390823210501">Chiama lo studio</a>
+          <a class="btn" href="mailto:info@golinoconsulting.com?subject=Richiesta%20di%20consulenza&amp;body=Buongiorno%2C%0A%0Avorrei%20una%20consulenza%20su%3A%0A%0ANome%20e%20telefono%3A%0A">Scrivi</a>
+          <a class="btn ghost" href="tel:+390823210501">Chiama</a>
         </div>
         <dl>
           <div>
@@ -486,7 +491,7 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
 
 <div class="bar">
   <a class="btn ghost" href="tel:+390823210501">Chiama</a>
-  <a class="btn" href="#contatti">Contatti</a>
+  <a class="btn" href="mailto:info@golinoconsulting.com?subject=Richiesta%20di%20consulenza&amp;body=Buongiorno%2C%0A%0Avorrei%20una%20consulenza%20su%3A%0A%0ANome%20e%20telefono%3A%0A">Scrivi</a>
 </div>
 
 <script>
